@@ -1,0 +1,16 @@
+<snippet>
+	<content><![CDATA[
+{
+	"\$schema": "https://crossly.net/schemas/automation-recipe-v1.json",
+	"schemaVersion": 1,
+	"name": "${1:What this rule does}",
+	"description": "${2}",
+	"trigger": { "type": "${3:listing.sold}" },
+	"condition": { "type": "${4:listing.price_above}", "config": {$5} },
+	"action": { "type": "${6:inbox.send_thank_you}" }$0
+}
+]]></content>
+	<tabTrigger>crossly-recipe-condition</tabTrigger>
+	<scope>source.json</scope>
+	<description>Crossly recipe with a condition</description>
+</snippet>

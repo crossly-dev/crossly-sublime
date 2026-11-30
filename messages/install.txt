@@ -1,0 +1,25 @@
+Crossly for Sublime Text
+========================
+
+Crossly (https://crossly.net) is the crosslisting platform for resellers. This package helps you write
+Crossly automation recipes (*.crossly-recipe.json), recipe bundles (*.crossly-recipes.json) and workflow
+files (*.crossly-workflow.json).
+
+For JSON Schema validation and completion, also install these two packages from Package Control:
+
+  - LSP
+  - LSP-json
+
+They pick up the Crossly schemas this package ships automatically (offline, no settings needed).
+
+Without them you still get, from this package alone:
+
+  - full recipe validation on open and save, with "did you mean" quick fixes (click the link
+    in the annotation, or in the hover)
+  - hover docs for every trigger, condition and action type and its config keys
+  - snippets: crossly-recipe, crossly-recipe-condition, crossly-bundle, crossly-trigger,
+    crossly-condition, crossly-action
+  - Tools > Crossly and "Crossly:" commands in the Command Palette
+
+New to Crossly? Create a free account: https://crossly.net/register
+Docs: https://crossly.net/docs

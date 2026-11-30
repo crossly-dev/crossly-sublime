@@ -1,0 +1,58 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
+      - name: Tag matches crossly_lib.__version__
+        run: test "v$(uv run --no-project --python 3.8 python -c 'import crossly_lib; print(crossly_lib.__version__)')" = "$GITHUB_REF_NAME"
+      - name: Version is in CHANGELOG.md
+        run: grep -q "^## \[${GITHUB_REF_NAME#v}\]" CHANGELOG.md
+      - run: uvx ruff check .
+      - run: uv run --no-project --python 3.8 python -m scripts.gen --check
+      - run: uv run --no-project --python 3.8 --with jsonschema python -m unittest discover -s tests -t .
+      - name: st_package_reviewer (package and repository checks)
+        run: uvx --python 3.13 --from git+https://github.com/kaste/st_package_reviewer.git st_package_reviewer --package-name Crossly --repo=. .
+      - name: Package
+        run: |
+          mkdir -p dist
+          # What Package Control installs: the tagged tree minus export-ignore paths (.gitattributes).
+          git archive --format=zip -o dist/Crossly.sublime-package "$GITHUB_REF_NAME"
+          unzip -l dist/Crossly.sublime-package
+          (cd dist && sha256sum Crossly.sublime-package > SHA256SUMS)
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/Crossly.sublime-package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sublime-package
+          path: dist/
+      # Package Control has nothing to upload: once Crossly is listed in wbond/package_control_channel
+      # (see the repository's submission notes), packagecontrol.io picks up every new semver tag by itself.
+      # This opt-in step only checks that the channel already serves this version. Turn it on with the
+      # repository variable PUBLISH_PACKAGE_CONTROL=true after the listing PR is merged. No secret is needed.
+      - name: Check packagecontrol.io lists this release
+        if: vars.PUBLISH_PACKAGE_CONTROL == 'true'
+        continue-on-error: true
+        run: |
+          curl -fsSL https://packagecontrol.io/packages/Crossly.json -o pc.json
+          grep -q "\"${GITHUB_REF_NAME#v}\"" pc.json && echo "packagecontrol.io serves ${GITHUB_REF_NAME#v}" \
+            || echo "::notice::packagecontrol.io does not list ${GITHUB_REF_NAME#v} yet; its crawler runs periodically."
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v h="## [${GITHUB_REF_NAME#v}]" 'index($0, h) == 1 {f=1; next} /^## / && f {exit} f' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "${notes:-See CHANGELOG.md}" --verify-tag

@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[
+"action": { "type": "${1:inbox.send_thank_you}" }$0
+]]></content>
+	<tabTrigger>crossly-action</tabTrigger>
+	<scope>source.json</scope>
+	<description>Crossly recipe action</description>
+</snippet>

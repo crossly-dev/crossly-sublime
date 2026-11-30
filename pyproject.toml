@@ -1,0 +1,8 @@
+# Tooling config only: this is a Sublime Text package, not a Python distribution.
+[tool.ruff]
+# Sublime Text's plugin host (see .python-version).
+target-version = "py38"
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]

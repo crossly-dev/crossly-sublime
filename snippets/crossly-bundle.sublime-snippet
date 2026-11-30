@@ -1,0 +1,13 @@
+<snippet>
+	<content><![CDATA[
+{
+	"schemaVersion": 1,
+	"recipes": [
+		$0
+	]
+}
+]]></content>
+	<tabTrigger>crossly-bundle</tabTrigger>
+	<scope>source.json</scope>
+	<description>Crossly recipe bundle</description>
+</snippet>

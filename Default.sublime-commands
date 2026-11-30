@@ -1,0 +1,21 @@
+[
+	{ "caption": "Crossly: Validate Recipe", "command": "crossly_validate" },
+	{ "caption": "Crossly: Insert Recipe", "command": "crossly_insert_snippet", "args": { "kind": "recipe" } },
+	{ "caption": "Crossly: Insert Recipe with Condition", "command": "crossly_insert_snippet", "args": { "kind": "recipe-condition" } },
+	{ "caption": "Crossly: Insert Recipe Bundle", "command": "crossly_insert_snippet", "args": { "kind": "bundle" } },
+	{ "caption": "Crossly: Insert Trigger…", "command": "crossly_insert_snippet", "args": { "kind": "trigger" } },
+	{ "caption": "Crossly: Insert Condition…", "command": "crossly_insert_snippet", "args": { "kind": "condition" } },
+	{ "caption": "Crossly: Insert Action…", "command": "crossly_insert_snippet", "args": { "kind": "action" } },
+	{ "caption": "Crossly: Open Crossly Docs", "command": "open_url", "args": { "url": "https://crossly.net/docs" } },
+	{ "caption": "Crossly: Create API Token", "command": "open_url", "args": { "url": "https://crossly.net/settings/developer" } },
+	{ "caption": "Crossly: Open the Recipe Schema", "command": "open_url", "args": { "url": "https://crossly.net/schemas/automation-recipe-v1.json" } },
+	{ "caption": "Crossly: Copy MCP Server Config", "command": "crossly_mcp_config" },
+	{
+		"caption": "Preferences: Crossly Settings",
+		"command": "edit_settings",
+		"args": {
+			"base_file": "${packages}/Crossly/Crossly.sublime-settings",
+			"default": "// Crossly settings: copy keys from the left to change them.\n{\n\t$0\n}\n"
+		}
+	}
+]

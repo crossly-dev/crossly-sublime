@@ -1,0 +1,16 @@
+{
+	// Check Crossly recipe files (*.crossly-recipe.json, *.crossly-recipes.json, crossly-recipes/recipes/**,
+	// or any JSON whose "$schema" is the recipe schema) when they are opened or saved, with "did you mean"
+	// suggestions and quick fixes for mistyped types and keys.
+	"validate_on_save": true,
+
+	// Once a file has been checked, check it again while you type, after a pause of validate_delay_ms.
+	// When false, the marks are cleared on the first edit and come back on save.
+	"validate_while_typing": true,
+	"validate_delay_ms": 500,
+
+	// Hover docs for every trigger, condition and action type and its config keys.
+	// Shown hover_delay_ms after the mouse stops, unless another hover (e.g. LSP-json's) is already open.
+	"hover": true,
+	"hover_delay_ms": 150
+}

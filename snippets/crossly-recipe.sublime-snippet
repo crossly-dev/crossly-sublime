@@ -1,0 +1,14 @@
+<snippet>
+	<content><![CDATA[
+{
+	"\$schema": "https://crossly.net/schemas/automation-recipe-v1.json",
+	"schemaVersion": 1,
+	"name": "${1:What this rule does}",
+	"trigger": { "type": "${2:listing.sold}" },
+	"action": { "type": "${3:inbox.send_thank_you}" }$0
+}
+]]></content>
+	<tabTrigger>crossly-recipe</tabTrigger>
+	<scope>source.json</scope>
+	<description>Crossly recipe: a trigger and an action</description>
+</snippet>

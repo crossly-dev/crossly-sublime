@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crossly.net/schemas/workflow-v1.json",
+  "title": "Crossly workflow",
+  "description": "A Crossly workflow file, as Workflows → Export JSON and GET /v1/workflows/{id}/export produce it and Import, POST /v1/workflows/import and the MCP import_workflow tool accept it. Only `graph` is required. Imported workflows arrive paused. Docs: https://crossly.net/docs/workflows-and-scheduled-sales",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "This schema: https://crossly.net/schemas/workflow-v1.json. Written by export, ignored by import."
+    },
+    "format": {
+      "type": "string",
+      "const": "crossly.workflow",
+      "description": "Format marker, always \"crossly.workflow\". Optional; a different value is refused on import."
+    },
+    "exportVersion": {
+      "type": "number",
+      "const": 1,
+      "description": "Version of this file format. Optional; only 1 exists."
+    },
+    "exportedAt": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "When the file was exported (ISO 8601). Informational; ignored on import."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Name of the workflow. Import uses it unless a name is given with the import."
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 5000
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the workflow does, shown in the workflow list."
+    },
+    "tags": {
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50
+      },
+      "description": "Tags for filtering the workflow list."
+    },
+    "templateId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The template the workflow was made from, if any."
+    },
+    "graph": {
+      "$ref": "#/$defs/graph",
+      "description": "The workflow itself: its steps (nodes), the connections between them (edges), sticky notes and settings."
+    },
+    "stripped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fields export blanked or cleared (`nodeId.paramKey`, `settings.vars.<key>`, `settings.errorWorkflowId`): credentials and this account's integration and workflow ids. Refill them after import. Ignored on import."
+    }
+  },
+  "required": [
+    "graph"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "graph": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1,
+          "description": "Graph format version, always 1. Defaults to 1 when left out."
+        },
+        "nodes": {
+          "maxItems": 300,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "description": "The steps: triggers, logic and actions. At most 300."
+        },
+        "edges": {
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          },
+          "description": "Connections from one node's output port to another node's input port. At most 1000. Defaults to none."
+        },
+        "notes": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          },
+          "description": "Sticky notes on the canvas. At most 200."
+        },
+        "settings": {
+          "$ref": "#/$defs/settings",
+          "description": "Workflow-wide settings: time zone, error handling, concurrency, variables."
+        }
+      },
+      "required": [
+        "nodes"
+      ],
+      "additionalProperties": false,
+      "title": "Workflow graph"
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,40}$",
+          "description": "Unique id within the graph: 1-40 of a-z, 0-9, \"_\" and \"-\". Edges refer to it."
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Node type, e.g. \"on.listing.sold\", \"flow.if\", \"listing.price_drop\". GET /v1/workflows/catalog lists every type."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name, unique within the graph. Expressions refer to it: {{ $node(\"Name\").json }}."
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "The node type's parameters (its fields in the catalog). A value may be an expression: \"{{ $json.priceCents }}\". Defaults to {}."
+        },
+        "position": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "description": "Where the node sits on the canvas. Defaults to { \"x\": 0, \"y\": 0 }."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Skip this node: items pass straight through it."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "A note shown on the node."
+        },
+        "retry": {
+          "type": "object",
+          "properties": {
+            "maxAttempts": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "backoffMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3600000
+            }
+          },
+          "required": [
+            "maxAttempts",
+            "backoffMs"
+          ],
+          "additionalProperties": false,
+          "description": "Retry a failed execution: maxAttempts 1-10, backoffMs 0-3,600,000 between attempts."
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 86400000,
+          "description": "Fail the execution after this many milliseconds (at most 24 hours)."
+        },
+        "onError": {
+          "type": "string",
+          "enum": [
+            "inherit",
+            "stop",
+            "continue",
+            "error_output"
+          ],
+          "description": "What a failure does: \"inherit\" the workflow setting, \"stop\" the run, \"continue\" with the input items, or route to the node's \"error_output\" port."
+        },
+        "executeOnce": {
+          "type": "boolean",
+          "description": "Run once with the first item instead of once per item."
+        },
+        "pinnedData": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          },
+          "description": "Test data used instead of running the node in a test run. Export leaves it out unless asked for."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name"
+      ],
+      "additionalProperties": false,
+      "title": "Workflow node"
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Unique id within the graph."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Id of the node the connection leaves."
+        },
+        "sourcePort": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Output port of the source node: \"main\", or e.g. \"true\" / \"false\" on flow.if, \"error\" for error output."
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Id of the node the connection enters."
+        },
+        "targetPort": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Input port of the target node, usually \"main\"."
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "sourcePort",
+        "target",
+        "targetPort"
+      ],
+      "additionalProperties": false,
+      "title": "Workflow edge"
+    },
+    "note": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Unique id within the graph."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "The note's text (Markdown)."
+        },
+        "position": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "description": "Top-left corner on the canvas."
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false,
+          "description": "Width and height on the canvas."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "yellow",
+            "blue",
+            "green",
+            "pink",
+            "purple",
+            "gray"
+          ],
+          "description": "Note colour."
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "position",
+        "size"
+      ],
+      "additionalProperties": false,
+      "title": "Sticky note"
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "IANA time zone that schedules and date helpers use, e.g. \"America/New_York\". Defaults to UTC."
+        },
+        "onError": {
+          "type": "string",
+          "enum": [
+            "stop",
+            "continue"
+          ],
+          "description": "What a failed node does when its own onError is \"inherit\": \"stop\" (default) or \"continue\"."
+        },
+        "errorWorkflowId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A workflow to run when this one fails. Cleared on export (it is an id in the exporting account)."
+        },
+        "maxConcurrentRuns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "How many runs of this workflow may run at once, 1-50 (default 5); more wait in a queue."
+        },
+        "vars": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {},
+          "description": "Workflow variables, read in expressions as $vars.<key>. Credential-looking values are blanked on export."
+        },
+        "saveSuccessData": {
+          "type": "boolean",
+          "description": "Keep node data of successful runs (default true)."
+        },
+        "notifyOnFailure": {
+          "type": "boolean",
+          "description": "Notify the seller when a live run fails (default true)."
+        }
+      },
+      "additionalProperties": false,
+      "title": "Workflow settings"
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "json": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "The item's data."
+        },
+        "pairedItem": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Index of the input item this one came from."
+        }
+      },
+      "required": [
+        "json"
+      ],
+      "additionalProperties": false,
+      "title": "Workflow item"
+    }
+  }
+}
