@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-11-30
+
+### Fixed
+
+- **Create API Token** opens https://crossly.net/settings/api/tokens/new, the token page itself, instead of the legacy `/settings/developer` redirect.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
@@ -13,4 +19,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Snippets `crossly-recipe`, `crossly-recipe-condition`, `crossly-bundle`, `crossly-trigger`, `crossly-condition`, `crossly-action`, and **Crossly: Insert Trigger / Condition / Action…** with a pick list of every type.
 - **Tools > Crossly** menu and Command Palette entries: Open Crossly Docs, Create API Token, Open the Recipe Schema, Copy MCP Server Config.
 
+[0.1.1]: https://github.com/crossly-dev/crossly-sublime/releases/tag/v0.1.1
 [0.1.0]: https://github.com/crossly-dev/crossly-sublime/releases/tag/v0.1.0
