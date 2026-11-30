@@ -20,7 +20,7 @@ REGION_KEY = 'crossly'
 STATUS_KEY = 'crossly'
 
 DOCS_URL = 'https://crossly.net/docs'
-TOKEN_URL = 'https://crossly.net/settings/developer'
+TOKEN_URL = 'https://crossly.net/settings/api/tokens/new'
 
 MCP_JSON = """{
   "mcpServers": {

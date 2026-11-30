@@ -7,7 +7,7 @@
 	{ "caption": "Crossly: Insert Condition…", "command": "crossly_insert_snippet", "args": { "kind": "condition" } },
 	{ "caption": "Crossly: Insert Action…", "command": "crossly_insert_snippet", "args": { "kind": "action" } },
 	{ "caption": "Crossly: Open Crossly Docs", "command": "open_url", "args": { "url": "https://crossly.net/docs" } },
-	{ "caption": "Crossly: Create API Token", "command": "open_url", "args": { "url": "https://crossly.net/settings/developer" } },
+	{ "caption": "Crossly: Create API Token", "command": "open_url", "args": { "url": "https://crossly.net/settings/api/tokens/new" } },
 	{ "caption": "Crossly: Open the Recipe Schema", "command": "open_url", "args": { "url": "https://crossly.net/schemas/automation-recipe-v1.json" } },
 	{ "caption": "Crossly: Copy MCP Server Config", "command": "crossly_mcp_config" },
 	{
