@@ -208,7 +208,7 @@ class CrosslyListener(sublime_plugin.EventListener):
                        'body { margin: 0.4rem 0.6rem; } p { margin: 0.4rem 0 0 0; } ul { margin: 0.2rem 0 0 0; } '
                        '.crossly-problem { color: var(--redish); margin-bottom: 0.4rem; } '
                        'a { text-decoration: none; }'
-                       '</style>{}</body>').format(''.join(parts))
+                       '</style>' + ''.join(parts) + '</body>')
             vid = view.id()
             view.show_popup(content, sublime.HIDE_ON_MOUSE_MOVE_AWAY, point, 720, 480,
                             lambda href: _navigate(vid, href))
@@ -313,7 +313,7 @@ class CrosslyMcpConfigCommand(sublime_plugin.WindowCommand):
         view.run_command('append', {'characters': MCP_JSON})
         view.set_read_only(True)
         phantom = (
-            '<body id="crossly-mcp"><style>a { text-decoration: none; }</style>'
+            '<body id="crossly-mcp"><style>a {{ text-decoration: none; }}</style>'
             '<p><b>Crossly MCP server</b>: copied to the clipboard. Add it to your MCP client '
             '(e.g. <code>mcpServers</code> in Claude Desktop or Cursor) with your token in place of the '
             'placeholder. Node.js 20+ is required for <code>npx</code>.</p>'
