@@ -318,7 +318,7 @@ class CrosslyMcpConfigCommand(sublime_plugin.WindowCommand):
             '(e.g. <code>mcpServers</code> in Claude Desktop or Cursor) with your token in place of the '
             'placeholder. Node.js 20+ is required for <code>npx</code>.</p>'
             '<p>Command line: <code>CROSSLY_PAT=&lt;token&gt; npx -y @crossly/mcp</code></p>'
-            '<p><a href="{}">Create an API token</a> &middot; <a href="{}">Crossly docs</a></p></body>'
+            '<p><a href="{}">Create an API token</a> · <a href="{}">Crossly docs</a></p></body>'
         ).format(TOKEN_URL, DOCS_URL)
         view.add_phantom('crossly-mcp', sublime.Region(0, 0), phantom, sublime.LAYOUT_BLOCK,
                          lambda href: sublime.run_command('open_url', {'url': href}))

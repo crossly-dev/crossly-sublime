@@ -55,7 +55,7 @@ def type_line(s):
 def describe_branch(slot, branch):
     """HTML for one trigger/condition/action branch."""
     typ = branch['properties']['type']['const']
-    parts = ['<b>{}</b> &middot; {} {}'.format(text_html(branch.get('title', typ)), slot, code(typ))]
+    parts = ['<b>{}</b> · {} {}'.format(text_html(branch.get('title', typ)), slot, code(typ))]
     if branch.get('description'):
         parts.append('<p>{}</p>'.format(text_html(branch['description'])))
     cfg = branch['properties'].get('config')
@@ -65,7 +65,7 @@ def describe_branch(slot, branch):
         for k, p in cfg['properties'].items():
             row = '{}{} {}'.format(code(k), ' <i>(required)</i>' if k in req else '', type_line(p))
             if p.get('description'):
-                row += ' &mdash; ' + text_html(p['description'])
+                row += ' — ' + text_html(p['description'])
             rows.append('<li>{}</li>'.format(row))
         parts.append('<p><b>config</b></p><ul>{}</ul>'.format(''.join(rows)))
     else:
@@ -81,7 +81,7 @@ def describe_property(name, s, required):
     if s.get('description'):
         parts.append('<p>{}</p>'.format(text_html(s['description'])))
     if 'minLength' in s or 'maxLength' in s:
-        parts.append('<p>Length {} to {}.</p>'.format(s.get('minLength', 0), s.get('maxLength', '&infin;')))
+        parts.append('<p>Length {} to {}.</p>'.format(s.get('minLength', 0), s.get('maxLength', '∞')))
     return ''.join(parts)
 
 
@@ -99,7 +99,7 @@ def hover_at(text, offset, schema):
         prefix = path[:2]
         path = path[2:]
     elif path[0] == 'recipes' and len(path) == 1:
-        return 'A bundle: <code>{ "schemaVersion": 1, "recipes": [ &hellip; ] }</code>, each entry one automation recipe.'
+        return 'A bundle: <code>{ "schemaVersion": 1, "recipes": [ … ] }</code>, each entry one automation recipe.'
     if not path:
         return None
 
