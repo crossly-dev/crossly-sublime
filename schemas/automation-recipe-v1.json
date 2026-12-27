@@ -213,7 +213,7 @@
         },
         {
           "title": "When a buyer comments on a listing",
-          "description": "Fires on new comments. Detection path: the extension stats-sync endpoint reads each listing's commentsCount on its poll cycle and posts it through /api/ext/stats-sync; the route compares against the stored count and fires this trigger on positive deltas. Pair with `inbox.send_message` for auto-replies. Platforms whose extension module doesn't collect commentsCount won't fire this — coverage is tracked in platform-recipes/coverage.ts.",
+          "description": "Fires on new comments. Detection path: the extension stats-sync endpoint reads each listing's commentsCount on its poll cycle and posts it through /api/ext/stats-sync; the route compares against the stored count and fires this trigger on positive deltas. Pair with `inbox.send_message` for auto-replies. Platforms whose extension module doesn't collect commentsCount won't fire this — coverage is tracked in platform-recipes/coverage/index.ts.",
           "type": "object",
           "properties": {
             "type": {
@@ -2057,7 +2057,7 @@
         },
         {
           "title": "Send a Slack message",
-          "description": "Post a templated message to a Slack channel via an incoming-webhook integration (Settings → Add-ons → Slack). Supports `{{listingTitle}}`, `{{price}}`, `{{buyerName}}`, `{{platform}}`, `{{saleAmount}}`.",
+          "description": "Post a templated message to a Slack channel via a Slack webhook (Settings → API → Webhooks, type Slack). Supports `{{listingTitle}}`, `{{price}}`, `{{buyerName}}`, `{{platform}}`, `{{saleAmount}}`.",
           "type": "object",
           "properties": {
             "type": {
@@ -2068,7 +2068,7 @@
               "properties": {
                 "integrationId": {
                   "type": "string",
-                  "description": "notification_integrations.id (provider=slack)."
+                  "description": "A Slack webhook id (Settings › API › Webhooks, type slack)."
                 },
                 "template": {
                   "type": "string",
@@ -2089,7 +2089,7 @@
         },
         {
           "title": "Send a Discord message",
-          "description": "Post a templated message to a Discord channel via an incoming-webhook integration (Settings → Add-ons → Discord). Same placeholders as notify.slack.",
+          "description": "Post a templated message to a Discord channel via a Discord webhook (Settings → API → Webhooks, type Discord). Same placeholders as notify.slack.",
           "type": "object",
           "properties": {
             "type": {
@@ -2100,7 +2100,39 @@
               "properties": {
                 "integrationId": {
                   "type": "string",
-                  "description": "notification_integrations.id (provider=discord)."
+                  "description": "A Discord webhook id (Settings › API › Webhooks, type discord)."
+                },
+                "template": {
+                  "type": "string",
+                  "description": "Message body. Supports placeholders."
+                }
+              },
+              "required": [
+                "integrationId",
+                "template"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "Post to Basecamp",
+          "description": "Post a templated line in a Basecamp project chat through a Basecamp chatbot (Settings → API → Webhooks, type Basecamp; setup at crossly.net/docs/basecamp). Same placeholders as notify.slack. The text is sent as plain text, line breaks kept.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "notify.basecamp"
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "integrationId": {
+                  "type": "string",
+                  "description": "A Basecamp webhook id (Settings › API › Webhooks, type basecamp)."
                 },
                 "template": {
                   "type": "string",
@@ -2121,7 +2153,7 @@
         },
         {
           "title": "Send a Telegram message",
-          "description": "Message the seller's linked Telegram chat. Same placeholders as notify.slack. Takes no integrationId — a seller has exactly one linked chat, established by sending a one-time code to the bot (Settings → Add-ons → Telegram). Fails with a stated reason if no chat is linked, rather than silently doing nothing.",
+          "description": "Message the seller's linked Telegram chat. Same placeholders as notify.slack. Takes no integrationId — a seller has exactly one linked chat, established by sending a one-time code to the bot (Settings → Notifications → Telegram). Fails with a stated reason if no chat is linked, rather than silently doing nothing.",
           "type": "object",
           "properties": {
             "type": {
@@ -2148,7 +2180,7 @@
         },
         {
           "title": "POST to a custom webhook",
-          "description": "POST a JSON payload to any URL. Signed with optional HMAC (set in the integration config). Use for hooking into Zapier, Make, n8n, or your own backend.",
+          "description": "POST a JSON payload to any URL. Signed with the webhook’s HMAC secret (Settings → API → Webhooks). Use for hooking into Zapier, Make, n8n, or your own backend.",
           "type": "object",
           "properties": {
             "type": {
@@ -2159,7 +2191,7 @@
               "properties": {
                 "integrationId": {
                   "type": "string",
-                  "description": "notification_integrations.id (provider=webhook)."
+                  "description": "A JSON or Zapier webhook id (Settings › API › Webhooks)."
                 },
                 "template": {
                   "type": "string",

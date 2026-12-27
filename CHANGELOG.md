@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Bundled `automation-recipe-v1.json` refreshed from https://crossly.net/schemas/: adds the `notify.basecamp` action and updates two hover descriptions.
+
 ## [0.1.1] - 2026-11-30
 
 ### Fixed

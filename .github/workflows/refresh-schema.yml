@@ -1,0 +1,31 @@
+name: refresh-schema
+# Copies the live recipe schema (https://crossly.net/schemas/) into schemas/, regenerates the files
+# derived from it and commits when anything changed, so the ci schema check does not go red on drift.
+# The commit is made with GITHUB_TOKEN, which by design does not start other workflows: run ci by hand
+# (Actions > ci > Run workflow) if you want a run on the refreshed commit.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 6 * * 1' # weekly, before the Monday ci run
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
+      - name: Fetch the live schema
+        run: curl -fsSL https://crossly.net/schemas/automation-recipe-v1.json -o schemas/automation-recipe-v1.json
+      - name: Regenerate derived files
+        run: uv run --no-project --python 3.8 python -m scripts.gen
+      - name: Commit when changed
+        run: |
+          if git diff --quiet; then echo "Bundled schema is current."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Refresh the bundled recipe schema from crossly.net"
+          git push
