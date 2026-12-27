@@ -1,6 +1,39 @@
-# Crossly for Sublime Text
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
 
-[![ci](https://github.com/crossly-dev/crossly-sublime/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-sublime/actions/workflows/ci.yml) [![release](https://github.com/crossly-dev/crossly-sublime/actions/workflows/release.yml/badge.svg)](https://github.com/crossly-dev/crossly-sublime/actions/workflows/release.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/crossly-dev/crossly-sublime/blob/main/LICENSE)
+<h1 align="center">Crossly for Sublime Text</h1>
+
+<p align="center">Check Crossly automation recipes and workflow files as you type in Sublime Text 4: did-you-mean quick fixes, hover docs and snippets, plus schema validation through LSP-json.</p>
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="official integration" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-sublime/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-sublime/actions/workflows/ci.yml/badge.svg" alt="ci" height="20"></a> <a href="https://github.com/crossly-dev/crossly-sublime/actions/workflows/release.yml"><img src="https://github.com/crossly-dev/crossly-sublime/actions/workflows/release.yml/badge.svg" alt="release" height="20"></a> <a href="https://github.com/crossly-dev/crossly-sublime/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-sublime" alt="License" height="20"></a>
+</p>
+
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-automation">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
+
+## Quick start
+
+1. Download `Crossly.sublime-package` from the [latest release](https://github.com/crossly-dev/crossly-sublime/releases/latest) into `Installed Packages` (details under [Install](#install)).
+2. Save this as `thank-buyers.crossly-recipe.json`:
+
+```json
+{
+  "$schema": "https://crossly.net/schemas/automation-recipe-v1.json",
+  "schemaVersion": 1,
+  "name": "Thank buyers after a sale",
+  "trigger": { "type": "listing.sold" },
+  "action": { "type": "inbox.send_thank_you" }
+}
+```
+
+3. Change `listing.sold` to `listing.sol`. The package underlines it, annotates the line and offers **Change to "listing.sold"**. No LSP is needed for this check.
 
 Write **Crossly automation recipes** and **workflow files** in Sublime Text 4 with the editor checking them as you type. [Crossly](https://crossly.net) is the crosslisting platform for resellers: list once, then crosspost, reprice, relist and delist across eBay, Poshmark, Mercari, Depop, Grailed, Facebook Marketplace, Vinted, Whatnot, Shopify and more. A recipe is a JSON automation rule (a trigger, an optional condition, an action) that you import into Crossly or share in [crossly-recipes](https://github.com/crossly-dev/crossly-recipes).
 
@@ -10,11 +43,10 @@ New to Crossly? [Create a free account](https://crossly.net/register), then read
 
 ## Install
 
-1. Install [Package Control](https://packagecontrol.io/installation) if you do not have it.
-2. **Command Palette** (Ctrl+Shift+P / Cmd+Shift+P) → **Package Control: Install Package** → **Crossly**.
-3. For JSON Schema validation and completion, also install **LSP** and **LSP-json** the same way. They pick up the Crossly schemas automatically; there is nothing to configure.
+1. Download `Crossly.sublime-package` from the [latest release](https://github.com/crossly-dev/crossly-sublime/releases/latest) into the `Installed Packages` folder (**Preferences → Browse Packages…**, then one folder up). Package Control does not list Crossly yet.
+2. For JSON Schema validation and completion, also install [Package Control](https://packagecontrol.io/installation), then **LSP** and **LSP-json** through **Command Palette** (Ctrl+Shift+P / Cmd+Shift+P) → **Package Control: Install Package**. They pick up the Crossly schemas automatically; there is nothing to configure.
 
-Manual install: download `Crossly.sublime-package` from the [latest release](https://github.com/crossly-dev/crossly-sublime/releases/latest) into the `Installed Packages` folder (**Preferences → Browse Packages…**, then one folder up). Every release file has [build provenance](https://github.com/crossly-dev/crossly-sublime/attestations); check it with:
+Every release file has [build provenance](https://github.com/crossly-dev/crossly-sublime/attestations); check it with:
 
 ```sh
 gh attestation verify Crossly.sublime-package -R crossly-dev/crossly-sublime
@@ -92,12 +124,16 @@ Releases: bump `__version__` in `crossly_lib/__init__.py`, add a `CHANGELOG.md` 
 - [crossly-playground](https://crossly-dev.github.io/crossly-playground/): validate a recipe in the browser
 - [crossly-recipes](https://github.com/crossly-dev/crossly-recipes): shared automation recipes
 
-## Links
-
-- [Create a free Crossly account](https://crossly.net/register)
-- [Crossly docs](https://crossly.net/docs)
-- [All Crossly developer tools](https://github.com/crossly-dev)
-
 ## License
 
 [MIT](https://github.com/crossly-dev/crossly-sublime/blob/main/LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
